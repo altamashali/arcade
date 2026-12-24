@@ -36,4 +36,14 @@ const GAMES = [
     title: 'Tin Roof',
     description: 'Run, leap and duck across the rooftops at night.',
   },
+  {
+    slug: 'even-keel',
+    title: 'Even Keel',
+    description: 'Load the ship row by row without tipping her over.',
+  },
+  {
+    slug: 'sudoku',
+    title: 'Sudoku',
+    description: 'Fill the grid so no number repeats. A new puzzle every time.',
+  },
 ];

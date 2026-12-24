@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sudoku | Alta’s Arcade</title>
+  <link rel="icon" href="../../icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../../icons/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="marquee compact">
+    <div class="wrap">
+      <h1>Sudoku</h1>
+      <a href="../../index.html">All games</a>
+    </div>
+  </header>
+  <main class="wrap play">
+    <form class="options" id="options">
+      <fieldset>
+        <legend>Difficulty</legend>
+        <label><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+        <label><input type="radio" name="difficulty" value="medium" checked><span>Medium</span></label>
+        <label><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+      </fieldset>
+    </form>
+    <p class="status" id="status" role="status"></p>
+    <div class="table">
+      <div class="board" id="board" role="group" aria-label="Sudoku grid"></div>
+      <div class="controls">
+        <div class="pad" id="pad" role="group" aria-label="Numbers"></div>
+        <div class="tools">
+          <button class="button" id="notes" type="button" aria-pressed="false">Notes</button>
+          <button class="button" id="erase" type="button">Erase</button>
+          <button class="button" id="undo" type="button">Undo</button>
+          <button class="button" id="restart" type="button">New game</button>
+        </div>
+      </div>
+    </div>
+    <p class="hint">Every row, column and 3 by 3 box needs 1 to 9 once each. Pick a cell, then a number. Repeats turn red. On a keyboard, N switches notes on and off.</p>
+  </main>
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

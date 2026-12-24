@@ -1,0 +1,2 @@
+.screen { --ratio: 1.045; background: var(--yellow); }
+.screen.playing { cursor: grab; } /* crates can be dragged, so keep the pointer visible */

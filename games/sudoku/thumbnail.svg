@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#c8381f"/>
+  <rect x="40" y="21" width="320" height="258" rx="8" fill="#1d2b3a"/>
+  <rect x="45" y="26" width="310" height="248" fill="#fffaf0"/>
+  <rect x="107" y="212" width="62" height="62" fill="#f4bd3d"/>
+  <path d="M107 26v248" stroke="#1d2b3a" stroke-width="2"/>
+  <path d="M169 26v248" stroke="#1d2b3a" stroke-width="2"/>
+  <path d="M231 26v248" stroke="#1d2b3a" stroke-width="6"/>
+  <path d="M293 26v248" stroke="#1d2b3a" stroke-width="2"/>
+  <path d="M45 88h310" stroke="#1d2b3a" stroke-width="2"/>
+  <path d="M45 150h310" stroke="#1d2b3a" stroke-width="2"/>
+  <path d="M45 212h310" stroke="#1d2b3a" stroke-width="6"/>
+  <text x="76" y="72" font-family="Futura, Trebuchet MS, sans-serif" font-weight="700" font-size="42" text-anchor="middle" fill="#1d2b3a">5</text>
+  <text x="200" y="72" font-family="Futura, Trebuchet MS, sans-serif" font-weight="700" font-size="42" text-anchor="middle" fill="#14707a">7</text>
+  <text x="138" y="134" font-family="Futura, Trebuchet MS, sans-serif" font-weight="700" font-size="42" text-anchor="middle" fill="#1d2b3a">3</text>
+  <text x="262" y="134" font-family="Futura, Trebuchet MS, sans-serif" font-weight="700" font-size="42" text-anchor="middle" fill="#1d2b3a">9</text>
+  <text x="76" y="196" font-family="Futura, Trebuchet MS, sans-serif" font-weight="700" font-size="42" text-anchor="middle" fill="#14707a">1</text>
+  <text x="200" y="196" font-family="Futura, Trebuchet MS, sans-serif" font-weight="700" font-size="42" text-anchor="middle" fill="#1d2b3a">8</text>
+  <text x="138" y="258" font-family="Futura, Trebuchet MS, sans-serif" font-weight="700" font-size="42" text-anchor="middle" fill="#14707a">6</text>
+  <text x="262" y="258" font-family="Futura, Trebuchet MS, sans-serif" font-weight="700" font-size="42" text-anchor="middle" fill="#1d2b3a">2</text>
+  <text x="324" y="72" font-family="Futura, Trebuchet MS, sans-serif" font-weight="700" font-size="42" text-anchor="middle" fill="#1d2b3a">4</text>
+  <text x="324" y="196" font-family="Futura, Trebuchet MS, sans-serif" font-weight="700" font-size="42" text-anchor="middle" fill="#1d2b3a">6</text>
+</svg>
