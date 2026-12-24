@@ -1,0 +1,144 @@
+/* Shared by the home page and every game. */
+:root {
+  --ink: #1d2b3a;
+  --ink-soft: #51606d;
+  --paper: #f6ead2;
+  --panel: #fffaf0;
+  --red: #c8381f;
+  --orange: #ec8526;
+  --yellow: #f4bd3d;
+  --teal: #14707a;
+  --display: "Futura", "Avenir Next", "Century Gothic", "Trebuchet MS", sans-serif;
+  --body: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 var(--body);
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 68rem);
+  margin-inline: auto;
+}
+
+h1, h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+:focus-visible {
+  outline: 3px solid var(--teal);
+  outline-offset: 3px;
+}
+
+/* Header with cabinet-style stripes along the bottom */
+.marquee {
+  padding-block: 2.5rem 4rem;
+  background:
+    linear-gradient(to top,
+      var(--yellow) 0 .5rem,
+      var(--orange) .5rem 1rem,
+      var(--red) 1rem 1.5rem,
+      transparent 1.5rem),
+    var(--ink);
+  color: var(--paper);
+}
+.marquee h1 { font-size: clamp(3rem, 10vw, 5.5rem); letter-spacing: -.03em; }
+.marquee p { margin: .5rem 0 0; font-size: 1.125rem; }
+.marquee a { color: inherit; }
+
+/* Compact header used on game pages */
+.marquee.compact { padding-block: 1rem 2.25rem; }
+.marquee.compact .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.marquee.compact h1 { font-size: clamp(1.4rem, 5vw, 2rem); letter-spacing: -.01em; }
+.marquee :focus-visible { outline-color: var(--yellow); }
+
+/* Home page thumbnails */
+.games {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 2.5rem 0 4rem;
+  list-style: none;
+}
+.game-card { display: block; color: inherit; text-decoration: none; }
+.game-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--ink);
+  border-radius: 10px;
+  transition: transform .15s, box-shadow .15s;
+}
+.game-card:hover img, .game-card:focus-visible img {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--orange);
+}
+.game-card h2 { margin-top: 1rem; font-size: 1.375rem; }
+.game-card p { margin: .25rem 0 0; color: var(--ink-soft); }
+
+.button {
+  padding: .7rem 1.5rem;
+  border: 3px solid var(--ink);
+  border-radius: 8px;
+  background: var(--yellow);
+  color: var(--ink);
+  font: 700 1rem var(--body);
+  cursor: pointer;
+}
+.button:hover { background: var(--orange); }
+
+/* Game page layout: options, status line, then the game itself */
+.play {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding-block: 1.75rem 3rem;
+}
+
+.options { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; }
+.options fieldset { display: flex; margin: 0; padding: 0; border: 0; }
+.options legend { padding: 0 0 .35rem; font-size: .9rem; color: var(--ink-soft); }
+.options label { position: relative; cursor: pointer; }
+.options input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.options span {
+  display: block;
+  margin-left: -2px;
+  padding: .5rem 1rem;
+  border: 2px solid var(--ink);
+  background: var(--panel);
+  font-weight: 600;
+}
+.options label:first-of-type span { margin-left: 0; border-radius: 8px 0 0 8px; }
+.options label:last-of-type span { border-radius: 0 8px 8px 0; }
+.options input:checked + span { background: var(--ink); color: var(--paper); }
+.options input:focus-visible + span { outline: 3px solid var(--teal); outline-offset: 3px; }
+
+.status { margin: 0; min-height: 1.5em; font: 700 1.5rem/1.5 var(--display); text-align: center; }
+
+/* Canvas games. Each game sets --ratio (width / height); the canvas is then
+   sized so the whole game fits on screen without scrolling. */
+.screen {
+  display: block;
+  width: min(100%, 50rem, max(15rem, (100vh - 29.5rem) * var(--ratio)));
+  aspect-ratio: var(--ratio);
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: none;
+}
+.screen.playing { cursor: none; }
+.actions { display: flex; gap: 1rem; }
+.hint { margin: 0; max-width: 34rem; color: var(--ink-soft); text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

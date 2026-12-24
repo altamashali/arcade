@@ -1,0 +1,19 @@
+// Every game on the home page. To add one, create games/<slug>/ containing
+// index.html and thumbnail.svg (4:3), then add an entry here.
+const GAMES = [
+  {
+    slug: 'tic-tac-toe',
+    title: 'Tic-Tac-Toe',
+    description: 'Get three in a row before the computer does.',
+  },
+  {
+    slug: 'pong',
+    title: 'Pong',
+    description: 'Table tennis against the computer. First to 11 wins.',
+  },
+  {
+    slug: 'snake',
+    title: 'Snake',
+    description: 'Eat, grow, and don’t bite yourself.',
+  },
+];

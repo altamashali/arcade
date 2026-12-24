@@ -1,0 +1,7 @@
+.screen {
+  --ratio: 1.25;
+  border-radius: 4px; /* small, so the corner squares stay visible */
+  background: var(--panel);
+  box-shadow: 0 0 0 5px var(--ink);
+}
+.actions { margin-top: 5px; }

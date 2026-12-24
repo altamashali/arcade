@@ -1,0 +1,33 @@
+/* The gaps between cells show the board's ink background as grid lines. */
+.board {
+  display: grid;
+  /* minmax(0, …) keeps rows equal whether or not they contain marks */
+  grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  width: min(100%, 25rem, 60vh);
+  min-width: 15rem;
+  aspect-ratio: 1;
+  border: 6px solid var(--ink);
+  border-radius: 12px;
+  background: var(--ink);
+}
+.cell {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: var(--panel);
+  cursor: pointer;
+}
+.cell[aria-disabled="true"] { cursor: default; }
+.cell:not([aria-disabled="true"]):hover { background: #fbe3a6; }
+.cell:focus-visible { outline: 4px solid var(--teal); outline-offset: -7px; }
+.cell.win { background: var(--yellow); }
+
+.cell svg { width: 62%; fill: none; stroke-width: 14; stroke-linecap: round; animation: pop .16s ease-out; }
+.cell .X { stroke: var(--red); }
+.cell .O { stroke: var(--teal); }
+@keyframes pop { from { transform: scale(.6); } }

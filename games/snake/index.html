@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snake | Alta’s Arcade</title>
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="marquee compact">
+    <div class="wrap">
+      <h1>Snake</h1>
+      <a href="../../index.html">All games</a>
+    </div>
+  </header>
+  <main class="wrap play">
+    <form class="options" id="options">
+      <fieldset>
+        <legend>Speed</legend>
+        <label><input type="radio" name="speed" value="slow"><span>Slow</span></label>
+        <label><input type="radio" name="speed" value="normal" checked><span>Normal</span></label>
+        <label><input type="radio" name="speed" value="fast"><span>Fast</span></label>
+      </fieldset>
+    </form>
+    <p class="status" id="status" role="status"></p>
+    <canvas class="screen" id="screen" role="img" aria-label="Snake board"></canvas>
+    <div class="actions">
+      <button class="button" id="toggle" type="button">Start</button>
+      <button class="button" id="restart" type="button" hidden>Restart</button>
+    </div>
+    <p class="hint">Steer with the arrow keys, or swipe on the board. Hitting a wall or yourself ends the game. Space pauses.</p>
+  </main>
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

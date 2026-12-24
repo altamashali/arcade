@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tic-Tac-Toe | Alta’s Arcade</title>
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="marquee compact">
+    <div class="wrap">
+      <h1>Tic-Tac-Toe</h1>
+      <a href="../../index.html">All games</a>
+    </div>
+  </header>
+  <main class="wrap play">
+    <form class="options" id="options">
+      <fieldset>
+        <legend>Difficulty</legend>
+        <label><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+        <label><input type="radio" name="difficulty" value="medium" checked><span>Medium</span></label>
+        <label><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>Play as</legend>
+        <label><input type="radio" name="side" value="X" checked><span>X, first</span></label>
+        <label><input type="radio" name="side" value="O"><span>O, second</span></label>
+      </fieldset>
+    </form>
+    <p class="status" id="status" role="status"></p>
+    <div class="board" id="board" role="group" aria-label="Board"></div>
+    <button class="button" id="restart" type="button">New game</button>
+  </main>
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
