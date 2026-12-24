@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const Sudoku = require('../games/sudoku/logic.js');
+const Sudoku = require('../sudoku/logic.js');
 
 // Checks a finished grid without using the game's own helpers.
 function isComplete(grid) {

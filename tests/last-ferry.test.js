@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const LastFerry = require('../games/last-ferry/logic.js');
+const LastFerry = require('../last-ferry/logic.js');
 
 const DT = 1 / 120;
 const drive = (game, seconds) => {

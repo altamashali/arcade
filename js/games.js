@@ -1,4 +1,4 @@
-// Every game on the home page. To add one, create games/<slug>/ containing
+// Every game on the home page. To add one, create <slug>/ containing
 // index.html and thumbnail.svg (4:3), then add an entry here.
 const GAMES = [
   {

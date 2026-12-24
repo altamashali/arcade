@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const T = require('../games/tic-tac-toe/logic.js');
+const T = require('../tic-tac-toe/logic.js');
 
 const parse = (text) => [...text].map((c) => (c === '.' ? null : c));
 

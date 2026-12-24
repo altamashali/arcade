@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Updraft | Alta’s Arcade</title>
+  <link rel="icon" href="../icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="../icons/favicon.svg" sizes="any" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../css/site.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="marquee compact">
+    <div class="wrap">
+      <h1>Updraft</h1>
+      <a class="button back" href="../">Back to Games</a>
+    </div>
+  </header>
+  <main class="wrap play">
+    <form class="options" id="options">
+      <fieldset>
+        <legend>Difficulty</legend>
+        <label><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+        <label><input type="radio" name="difficulty" value="medium" checked><span>Medium</span></label>
+        <label><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+      </fieldset>
+    </form>
+    <p class="status" id="status" role="status"></p>
+    <canvas class="screen" id="screen" role="img" aria-label="Paper plane flying through a canyon"></canvas>
+    <div class="actions">
+      <button class="button" id="toggle" type="button">Start</button>
+      <button class="button" id="restart" type="button" hidden>Restart</button>
+    </div>
+    <p class="hint">Tap, click or press Space for a gust of lift. Fly through the gaps and stay off the rocks and the ground. P pauses.</p>
+  </main>
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const Ship = require('../games/even-keel/logic.js');
+const Ship = require('../even-keel/logic.js');
 
 const DT = 1 / 120;
 const BOTTOM = Ship.ROWS - 1;

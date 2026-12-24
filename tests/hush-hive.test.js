@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const Hive = require('../games/hush-hive/logic.js');
+const Hive = require('../hush-hive/logic.js');
 
 // A 7 by 8 hive with bees in chosen cells.
 const setup = (...bees) =>

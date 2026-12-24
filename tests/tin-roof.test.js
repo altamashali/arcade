@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const TinRoof = require('../games/tin-roof/logic.js');
+const TinRoof = require('../tin-roof/logic.js');
 
 const DT = 1 / 120;
 const setup = (...things) => Object.assign(TinRoof.newGame('medium'), { things, nextX: 1e9 });

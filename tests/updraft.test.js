@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const Updraft = require('../games/updraft/logic.js');
+const Updraft = require('../updraft/logic.js');
 
 const DT = 1 / 120;
 const pillar = (overrides) =>

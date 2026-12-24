@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const Snake = require('../games/snake/logic.js');
+const Snake = require('../snake/logic.js');
 
 const cells = (...pairs) => pairs.map(([x, y]) => ({ x, y }));
 const setup = (snake, direction, food = { x: 19, y: 15 }) =>

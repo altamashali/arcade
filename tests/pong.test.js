@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert');
-const Pong = require('../games/pong/logic.js');
+const Pong = require('../pong/logic.js');
 
 const DT = 1 / 120;
 const still = { target: null, direction: 0 };
