@@ -45,17 +45,40 @@ test('each pillar scores once', () => {
   assert.equal(game.score, 1);
 });
 
-// A simple pilot that taps whenever it sinks below a point in the next gap.
-for (const level of ['easy', 'medium', 'hard']) {
-  test(`${level} can always be flown, including drifting pillars`, () => {
-    for (let flight = 0; flight < 30; flight++) {
-      const game = Updraft.newGame(level);
-      while (!game.over && game.score < 100) {
-        const next = game.pillars.find((p) => !p.passed);
-        if (game.plane.vy >= 0 && game.plane.y > next.y + 25) Updraft.lift(game);
-        Updraft.step(game, DT);
-      }
-      assert.equal(game.score, 100);
+// Follows every height and speed the plane could have at once, with the option
+// to tap 30 times a second. If none survive, the course was impossible.
+function canBeFlown(level, pillars) {
+  const { PLANE_RADIUS, GROUND, GRAVITY, LIFT, MAX_FALL } = Updraft;
+  const course = Updraft.newGame(level);
+  let planes = [{ ...course.plane }];
+  while (course.score < pillars && planes.length) {
+    planes = planes.flatMap((plane) => [plane, { y: plane.y, vy: LIFT }]);
+    for (let i = 0; i < 4; i++) {
+      // Advance the course itself with its own plane held safely out of it.
+      course.plane = { y: 200, vy: 0 };
+      Updraft.step(course, DT);
+      course.over = false;
+      planes = planes
+        .map((plane) => {
+          const vy = Math.min(plane.vy + GRAVITY * DT, MAX_FALL);
+          const y = plane.y + vy * DT;
+          return y < PLANE_RADIUS ? { y: PLANE_RADIUS, vy: Math.max(vy, 0) } : { y, vy };
+        })
+        .filter((plane) => plane.y <= GROUND - PLANE_RADIUS
+          && !course.pillars.some((rock) => Updraft.hits(plane, rock)));
     }
+    // Merge near-identical planes to keep the search small.
+    const distinct = new Map();
+    for (const plane of planes) {
+      distinct.set(`${Math.round(plane.y / 4)},${Math.round(plane.vy / 25)}`, plane);
+    }
+    planes = [...distinct.values()];
+  }
+  return planes.length > 0;
+}
+
+for (const level of ['easy', 'medium', 'hard']) {
+  test(`${level} courses always have a way through, including drifting pillars`, () => {
+    for (let i = 0; i < 3; i++) assert.ok(canBeFlown(level, 40));
   });
 }

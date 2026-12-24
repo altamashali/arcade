@@ -103,7 +103,10 @@ const Updraft = (() => {
     }
   }
 
-  return { WIDTH, HEIGHT, GROUND, PLANE_X, PLANE_RADIUS, PILLAR_WIDTH, MAX_FALL, newGame, lift, step };
+  return {
+    WIDTH, HEIGHT, GROUND, PLANE_X, PLANE_RADIUS, PILLAR_WIDTH, GRAVITY, LIFT, MAX_FALL,
+    newGame, lift, step, hits,
+  };
 })();
 
 if (typeof module !== 'undefined') module.exports = Updraft;
