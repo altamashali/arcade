@@ -53,11 +53,10 @@ h1, h2 {
 }
 .marquee h1 { font-size: clamp(3rem, 10vw, 5.5rem); letter-spacing: -.03em; }
 .marquee p { margin: .5rem 0 0; font-size: 1.125rem; }
-.marquee a { color: inherit; }
 
 /* Compact header used on game pages */
 .marquee.compact { padding-block: 1rem 2.25rem; }
-.marquee.compact .wrap { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.marquee.compact .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .marquee.compact h1 { font-size: clamp(1.4rem, 5vw, 2rem); letter-spacing: -.01em; }
 .marquee :focus-visible { outline-color: var(--yellow); }
 
@@ -96,6 +95,40 @@ h1, h2 {
   cursor: pointer;
 }
 .button:hover { background: var(--orange); }
+/* Back to Games: a raised cabinet button that sinks when pressed */
+.button.back {
+  --depth: 4px;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: var(--depth);
+  padding: .4rem .85rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--yellow);
+  box-shadow: inset 0 2px 0 #fbdc8c, 0 var(--depth) 0 var(--red);
+  font: 700 1rem/1.3 var(--display);
+  letter-spacing: .02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform .08s, box-shadow .08s;
+}
+.button.back::before {
+  border: solid transparent;
+  border-width: .4em .6em .4em 0;
+  border-right-color: var(--red);
+  content: "";
+}
+.button.back:hover { background: #ffd05c; }
+.button.back:active {
+  box-shadow: inset 0 2px 0 #fbdc8c, 0 1px 0 var(--red);
+  transform: translateY(calc(var(--depth) - 1px));
+}
+@media (max-width: 26rem) {
+  .button.back { padding-inline: .7rem; font-size: .9375rem; letter-spacing: 0; }
+  .button.back::before { display: none; }
+}
 
 /* Game page layout: options, status line, then the game itself */
 .play {
