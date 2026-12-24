@@ -1,0 +1,2 @@
+.screen { --ratio: 1.25; background: var(--teal); }
+.screen.playing { cursor: pointer; } /* clicks steer, so keep the pointer visible */

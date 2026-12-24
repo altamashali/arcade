@@ -21,4 +21,9 @@ const GAMES = [
     title: 'Updraft',
     description: 'Tap to keep a paper plane flying through the canyon.',
   },
+  {
+    slug: 'last-ferry',
+    title: 'Last Ferry',
+    description: 'Race a mail van through traffic before the boat sails.',
+  },
 ];
