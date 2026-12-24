@@ -16,4 +16,9 @@ const GAMES = [
     title: 'Snake',
     description: 'Eat, grow, and don’t bite yourself.',
   },
+  {
+    slug: 'updraft',
+    title: 'Updraft',
+    description: 'Tap to keep a paper plane flying through the canyon.',
+  },
 ];
