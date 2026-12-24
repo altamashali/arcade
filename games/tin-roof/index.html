@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tin Roof | Alta’s Arcade</title>
+  <link rel="stylesheet" href="../../css/site.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="marquee compact">
+    <div class="wrap">
+      <h1>Tin Roof</h1>
+      <a href="../../index.html">All games</a>
+    </div>
+  </header>
+  <main class="wrap play">
+    <form class="options" id="options">
+      <fieldset>
+        <legend>Difficulty</legend>
+        <label><input type="radio" name="difficulty" value="easy"><span>Easy</span></label>
+        <label><input type="radio" name="difficulty" value="medium" checked><span>Medium</span></label>
+        <label><input type="radio" name="difficulty" value="hard"><span>Hard</span></label>
+      </fieldset>
+    </form>
+    <p class="status" id="status" role="status"></p>
+    <canvas class="screen" id="screen" role="img" aria-label="Cat running across rooftops at night"></canvas>
+    <div class="actions">
+      <button class="button" id="toggle" type="button">Start</button>
+      <button class="button" id="restart" type="button" hidden>Restart</button>
+    </div>
+    <p class="hint">Up or Space jumps (hold to go higher), Down ducks, P pauses. On a touchscreen, tap right to jump and hold left to duck.</p>
+  </main>
+  <script src="logic.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

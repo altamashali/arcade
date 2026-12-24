@@ -31,4 +31,9 @@ const GAMES = [
     title: 'Hush Hive',
     description: 'Clear the honeycomb without waking the bees.',
   },
+  {
+    slug: 'tin-roof',
+    title: 'Tin Roof',
+    description: 'Run, leap and duck across the rooftops at night.',
+  },
 ];
