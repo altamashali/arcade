@@ -1,0 +1,56 @@
+/* game.js sets --columns, --rows and each cell's --x and --y, measured in cell
+   widths. A pointy-topped hexagon is 1.1547 times as tall as it is wide. */
+.board {
+  --across: calc(var(--columns) + 0.5);
+  --down: calc((var(--rows) - 1) * 0.866 + 1.1547);
+  position: relative;
+  box-sizing: content-box;
+  width: min(100% - 24px, 34rem, max(15rem, (100vh - 32rem) * var(--across) / var(--down)));
+  aspect-ratio: var(--across) / var(--down);
+  border: 12px solid var(--ink);
+  border-radius: 14px;
+  background: var(--ink);
+  container-type: inline-size;
+  touch-action: manipulation;
+}
+
+.cell {
+  --size: calc(100cqw / var(--across));
+  position: absolute;
+  left: calc(var(--x) * var(--size));
+  top: calc(var(--y) * var(--size));
+  display: grid;
+  place-items: center;
+  width: calc(var(--size) * 0.95);
+  height: calc(var(--size) * 1.1547 * 0.95);
+  padding: 0;
+  border: 0;
+  background: var(--yellow);
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  color: var(--ink);
+  font: 700 calc(var(--size) * 0.56) / 1 var(--display);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.cell:hover { background: #f9d579; }
+.cell.open { background: var(--panel); }
+.cell.open.empty { background: #dccfb4; cursor: default; }
+.cell.woken { background: var(--red); }
+.cell.wrong { background: var(--ink-soft); }
+.finished .cell { cursor: default; }
+.finished .cell:not(.open):not(.wrong):hover { background: var(--yellow); }
+.finished .cell:focus-visible { box-shadow: none; }
+.cell:focus-visible { outline: 0; box-shadow: inset 0 0 0 100px rgb(20 112 122 / 35%); }
+
+.cell[data-count="1"] { color: var(--teal); }
+.cell[data-count="2"] { color: var(--red); }
+.cell[data-count="3"] { color: var(--ink); }
+.cell[data-count="4"] { color: #7b3f98; }
+.cell[data-count="5"] { color: #95550a; }
+.cell[data-count="6"] { color: #2f6b2f; }
+
+.cell svg { width: 72%; pointer-events: none; }
+
+#mark[aria-pressed="true"] { background: var(--teal); color: var(--panel); }

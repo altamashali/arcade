@@ -26,4 +26,9 @@ const GAMES = [
     title: 'Last Ferry',
     description: 'Race a mail van through traffic before the boat sails.',
   },
+  {
+    slug: 'hush-hive',
+    title: 'Hush Hive',
+    description: 'Clear the honeycomb without waking the bees.',
+  },
 ];
