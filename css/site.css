@@ -130,6 +130,14 @@ h1, h2 {
   .button.back::before { display: none; }
 }
 
+/* Game pages: fast taps shouldn't select text or double-tap zoom. Scrolling
+   and pinch zoom still work. */
+body:has(> .play) {
+  -webkit-user-select: none;
+  user-select: none;
+  touch-action: manipulation;
+}
+
 /* Game page layout: options, status line, then the game itself */
 .play {
   display: grid;
